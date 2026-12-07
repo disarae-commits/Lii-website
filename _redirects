@@ -1,0 +1,20 @@
+# Old WordPress addresses that no longer exist on the static site
+/styleguide/            /italian-style-guide/   301
+/authors/               /                       301
+/author/*               /                       301
+/faq/                   /#faq                   301
+/contact/               /                       301
+/feed/                  /feed.xml               301
+/feed                   /feed.xml               301
+/category/uncategorized/ /blog/                 301
+/category/africa/       /blog/                  301
+/category/asia/         /blog/                  301
+/category/north-america/ /blog/                 301
+/category/south-america/ /blog/                 301
+/category/lazio-regione/ /rome/                 301
+/category/marche-region/ /blog/                 301
+/tag/*                  /blog/                  301
+/2025/*                 /blog/                  301
+/2026/*                 /blog/                  301
+/wp-admin/*             /                       302
+/wp-login.php           /                       302

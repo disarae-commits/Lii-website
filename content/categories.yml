@@ -1,0 +1,63 @@
+europe:
+  name: Europe
+  description: There simply is no way to tour Europe and not be awestruck by its scenic beauty, epic history and dazzling artistic and culinary diversity.
+  seo_description: Explore Europe travel guides, hidden gems, cultural experiences, and practical tips for women traveling, working, and adventuring abroad.
+  color: '#7cb342'
+  cover: ''
+  cover_alt: ''
+florence:
+  name: Florence
+  description: ''
+  seo_description: ''
+  color: '#9e2b25'
+  cover: /media/uploads/2025/05/Porcellino_di_pietro_tacca_originale_02.webp
+  cover_alt: 'Florence travel tips: the bronze Porcellino boar statue in Florence'
+food:
+  name: Food
+  description: Discover Italian food guides, local dining tips, authentic recipes, and must-try dishes for travelers exploring Italy’s culture.
+  seo_description: Discover Italian food guides, local dining tips, authentic recipes, and must-try dishes for travelers exploring Italy’s culture.
+  color: '#9e2b25'
+  cover: /media/uploads/2026/05/bg.webp
+  cover_alt: Rome city view at sunset.
+midlife-reinvention:
+  name: Midlife & Reinvention
+  description: ''
+  seo_description: ''
+  color: '#9e2b25'
+  cover: ''
+  cover_alt: ''
+rome:
+  name: Rome
+  description: Discover Rome travel guides, local food recommendations, hidden gems, walking tips, and practical advice for exploring Italy’s Eternal City like a local.
+  seo_description: Discover Rome travel guides, local food recommendations, hidden gems, walking tips, and practical advice for exploring Italy’s Eternal City like a local.
+  color: '#9e2b25'
+  cover: /media/uploads/2025/05/photo-shows-the-colosseum-colloseo-against-a-bright-blue-sky.webp
+  cover_alt: photo shows the colosseum colloseo against a bright blue sky
+suncare:
+  name: Suncare
+  description: Discover sun care tips, shade-friendly Italy travel advice, and practical ways to stay protected while exploring outdoors safely.
+  seo_description: Discover sun care tips, shade-friendly Italy travel advice, and practical ways to stay protected while exploring outdoors safely.
+  color: '#9e2b25'
+  cover: ''
+  cover_alt: ''
+travel-hacks:
+  name: Travel hacks
+  description: Smart travel hacks, packing tips, budgeting advice, and practical guides to make exploring Italy easier, smoother, and stress-free.
+  seo_description: Smart travel hacks, packing tips, budgeting advice, and practical guides to make exploring Italy easier, smoother, and stress-free.
+  color: '#9e2b25'
+  cover: /media/uploads/2026/05/bg.webp
+  cover_alt: Rome city view at sunset.
+tuscany-regione:
+  name: Tuscany Regione
+  description: ''
+  seo_description: ''
+  color: '#9e2b25'
+  cover: /media/uploads/2026/05/bg.webp
+  cover_alt: Rome city view at sunset.
+working-while-traveling:
+  name: Working While Traveling
+  description: Practical tips and inspiring stories for women balancing remote work, solo travel, and life adventures across Italy and Europe.
+  seo_description: Practical tips and inspiring stories for women balancing remote work, solo travel, and life adventures across Italy and Europe.
+  color: '#9e2b25'
+  cover: /media/uploads/2026/05/bg.webp
+  cover_alt: Rome city view at sunset.

@@ -1,0 +1,44 @@
+# Builds the site and publishes it to Cloudflare Pages.
+# Runs on every push, and every hour on its own, so a post dated in the
+# future goes live within the hour of its date with nobody signed in.
+#
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit).
+# The Cloudflare account ID is not a secret. Set it in CF_ACCOUNT_ID below, or
+# add it as a second repository secret named CLOUDFLARE_ACCOUNT_ID.
+name: Publish ladyinitaly.com
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: publish
+  cancel-in-progress: false
+env:
+  CF_ACCOUNT_ID: ""
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      # Makes the Cloudflare Pages project the first time. After that it already
+      # exists, this step reports an error, and the run carries on.
+      - name: Create the Pages project if it is missing
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ladyinitaly --production-branch=main
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=ladyinitaly --branch=main

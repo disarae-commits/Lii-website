@@ -1,0 +1,4 @@
+# Site-wide settings
+# Paste the Ko-fi page address between the quotes, e.g. 'https://ko-fi.com/ladyinitaly'.
+# While it is empty, the Support links stay hidden.
+kofi_url: 'https://ko-fi.com/ladyinitaly'

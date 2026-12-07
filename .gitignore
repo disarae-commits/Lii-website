@@ -1,0 +1,6 @@
+dist/
+preview/
+_to_delete/
+*.zip
+__pycache__/
+.DS_Store
