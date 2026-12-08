@@ -73,4 +73,5 @@ The Lady in Italy website as plain files. No WordPress, no plugins, no database.
 | `assets/site.css`, `assets/site.js` | The look and the small bits of interaction |
 | `assets/legacy/` | Elementor styles, used only by the older Elementor-built posts and the Italian Style Guide |
 | `_redirects` | Old WordPress addresses sent to their new homes |
-| `.github/workflows/publish.yml` | Builds and publishes on every push and every hour |
+| `.github/workflows/publish.yml` | Checks every hour for scheduled posts that have come due and publishes them |
+| `.live-posts` | Made automatically: the list of posts that are live. Leave it alone |
