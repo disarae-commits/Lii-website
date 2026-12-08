@@ -1,0 +1,32 @@
+# Downloads article images into media/uploads/ whenever tools/image-queue.json changes.
+# The queue lists where each finished image lives and what to call it on the site.
+name: Fetch article images
+on:
+  push:
+    branches: [main]
+    paths: ["tools/image-queue.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fetch-images
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 tools/fetch_images.py
+      - name: Save the images to the site
+        run: |
+          git add media/uploads
+          if git diff --cached --quiet; then echo "No new images."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add article images $(date -u +%F)"
+          git pull --rebase origin main
+          git push
