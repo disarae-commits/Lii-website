@@ -53,6 +53,26 @@ The Lady in Italy website as plain files. No WordPress, no plugins, no database.
    "Frequently Asked Questions" section), sitemap, RSS feed, blog listing, category
    pages and the article counts on the home page are all made automatically.
 
+## Images (how they get onto the site)
+
+Every post needs its images before it goes live: one featured image (1600 wide) and the
+inline images (1024 wide), each with alt text.
+
+1. The images are made in Disa's Chrome on Higgsfield with the Unlimited model
+   (https://higgsfield.ai/ai/image?model=seedream_v4_5&aspect_ratio=16:9, the button must
+   read "Unlimited"). House style at the start of every prompt: "Photorealistic, warm
+   Italian afternoon lighting, no people unless specified, natural authentic setting,
+   rich but true-to-life color." Only about 8 jobs can wait in the queue at once.
+2. Each finished image has an address like
+   `https://d8j0ntlcm91z4.cloudfront.net/user_.../hf_<date>_<time>_<id>_min.webp`.
+3. Add `{"url": <that address>, "dest": "media/uploads/<year>/<month>/<name>.webp", "width": 1600 or 1024}`
+   to `tools/image-queue.json` and push. The "Fetch article images" action downloads,
+   resizes and saves them into `media/uploads/` within a minute.
+
+`staged/` holds finished articles that are waiting for images, plus `staged/images.json`
+(every image each one needs, with its prompt, alt text and file name). See `staged/README.md`.
+`tools/gdoc_to_post.py` turns an article Google Doc (Docs API JSON) into a post file.
+
 ## Checking a build on your computer
 
     pip install -r requirements.txt
@@ -75,3 +95,5 @@ The Lady in Italy website as plain files. No WordPress, no plugins, no database.
 | `_redirects` | Old WordPress addresses sent to their new homes |
 | `.github/workflows/publish.yml` | Checks every hour for scheduled posts that have come due and publishes them |
 | `.live-posts` | Made automatically: the list of posts that are live. Leave it alone |
+| `staged/` | Finished articles waiting for their images (not live) |
+| `tools/image-queue.json` | The list of images for the site to download |
